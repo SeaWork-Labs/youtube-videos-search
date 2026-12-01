@@ -1,0 +1,179 @@
+{
+  "method": "GET",
+  "parameters": [
+    {
+      "name": "keyword",
+      "in": "query",
+      "required": false,
+      "type": "string | null",
+      "descriptionZh": "搜索关键词（首次请求必填）",
+      "descriptionEn": "Search keyword (required for first request)",
+      "example": "Python tutorial",
+      "schema": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 200
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "搜索关键词（首次请求必填）/Search keyword (required for first request)",
+        "title": "Keyword"
+      }
+    },
+    {
+      "name": "continuation_token",
+      "in": "query",
+      "required": false,
+      "type": "string | null",
+      "descriptionZh": "分页token，用于获取下一页",
+      "descriptionEn": "Continuation token for next page",
+      "example": "",
+      "schema": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "分页token，用于获取下一页/Continuation token for next page",
+        "title": "Continuation Token"
+      }
+    },
+    {
+      "name": "upload_date",
+      "in": "query",
+      "required": false,
+      "type": "string | null",
+      "descriptionZh": "上传时间过滤",
+      "descriptionEn": "Upload date filter",
+      "example": "",
+      "schema": {
+        "anyOf": [
+          {
+            "enum": [
+              "last_hour",
+              "today",
+              "this_week",
+              "this_month",
+              "this_year"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "上传时间过滤/Upload date filter",
+        "title": "Upload Date"
+      }
+    },
+    {
+      "name": "type",
+      "in": "query",
+      "required": false,
+      "type": "string | null",
+      "descriptionZh": "类型过滤",
+      "descriptionEn": "Type filter",
+      "example": "",
+      "schema": {
+        "anyOf": [
+          {
+            "enum": [
+              "video",
+              "channel",
+              "playlist",
+              "movie"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "类型过滤/Type filter",
+        "title": "Type"
+      }
+    },
+    {
+      "name": "duration",
+      "in": "query",
+      "required": false,
+      "type": "string | null",
+      "descriptionZh": "时长过滤",
+      "descriptionEn": "Duration filter: short (<4min), medium (4-20min), long (>20min)",
+      "example": "",
+      "schema": {
+        "anyOf": [
+          {
+            "enum": [
+              "short",
+              "medium",
+              "long"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "时长过滤/Duration filter: short (<4min), medium (4-20min), long (>20min)",
+        "title": "Duration"
+      }
+    },
+    {
+      "name": "features",
+      "in": "query",
+      "required": false,
+      "type": "string | null",
+      "descriptionZh": "特性过滤（逗号分隔）",
+      "descriptionEn": "Feature filter (comma separated): live, 4k, hd, subtitles, creative_commons, 360, vr180, 3d, hdr",
+      "example": "",
+      "schema": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "特性过滤（逗号分隔）/Feature filter (comma separated): live, 4k, hd, subtitles, creative_commons, 360, vr180, 3d, hdr",
+        "title": "Features"
+      }
+    },
+    {
+      "name": "sort_by",
+      "in": "query",
+      "required": false,
+      "type": "string | null",
+      "descriptionZh": "排序方式",
+      "descriptionEn": "Sort by",
+      "example": "",
+      "schema": {
+        "anyOf": [
+          {
+            "enum": [
+              "relevance",
+              "upload_date",
+              "view_count",
+              "rating"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "排序方式/Sort by",
+        "title": "Sort By"
+      }
+    }
+  ],
+  "requestBodyRequired": false,
+  "requestBodySchema": null
+}
